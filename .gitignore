@@ -1,0 +1,17 @@
+# Virtuální prostředí
+.venv/
+venv/
+
+# Python cache a výstupy testů
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.coverage
+htmlcov/
+
+# Editory a operační systémy
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
