@@ -28,6 +28,7 @@ grafu.
 - Směrodatná odchylka se počítá jako populační pomocí `statistics.pstdev`.
 - Matplotlib používá backend `Agg` a lokální ignorovanou cache `.cache/`.
 - Virtuální prostředí `.venv` je lokální a nesmí se sdílet ani verzovat.
+- GitHub Actions testují Python 3.11 a 3.14 na Linuxu, Windows a macOS.
 
 ## Profily simulovaného žíhání
 
@@ -80,6 +81,7 @@ python -m unittest discover -s tests -v
 
 Aktuálně existuje sedm testů. Kontrolují vstup, účelovou funkci, přesné
 optimum, limity SA a RS, tři společně omezené profily a odhad výkonu.
+Stejné testy spouští `.github/workflows/tests.yml` v šesti CI kombinacích.
 
 ## Pravidla pro další změny
 
@@ -89,4 +91,3 @@ optimum, limity SA a RS, tři společně omezené profily a odhad výkonu.
 - Po změně algoritmu spustit testy i celý report.
 - Po změně grafu vždy vizuálně zkontrolovat `convergence.png`.
 - Zachovat funkčnost na Windows, Linuxu a macOS.
-

@@ -290,3 +290,32 @@ Kontrolují:
 | `README.md` | Rychlý návod |
 | `MEMORY.md` | Kontext pro další práci |
 | `DOKUMENTACE.md` | Tato finální dokumentace |
+| `.github/workflows/tests.yml` | Multiplatformní GitHub Actions pipeline |
+
+## 15. Kontinuální integrace
+
+GitHub Actions workflow se spouští při:
+
+- každém pushi,
+- každém pull requestu,
+- ručním spuštění přes `workflow_dispatch`.
+
+Testovací matice obsahuje šest kombinací:
+
+| Operační systém | Python |
+|---|---|
+| Ubuntu | 3.11 a 3.14 |
+| Windows | 3.11 a 3.14 |
+| macOS | 3.11 a 3.14 |
+
+Každá úloha:
+
+1. stáhne repozitář,
+2. připraví požadovanou verzi Pythonu,
+3. obnoví nebo vytvoří cache balíčků `pip`,
+4. nainstaluje `requirements.txt`,
+5. zkontroluje syntaxi hlavních Python souborů,
+6. spustí kompletní sadu `unittest`.
+
+Workflow má pouze oprávnění ke čtení obsahu repozitáře, jednotlivé úlohy
+mají desetiminutový limit a selhání jedné kombinace nezruší ostatní.

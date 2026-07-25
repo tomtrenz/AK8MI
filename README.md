@@ -64,6 +64,12 @@ Testy používají vestavěný modul `unittest`, takže nepotřebují další ba
 python -m unittest discover -s tests -v
 ```
 
+## GitHub Actions
+
+Workflow [.github/workflows/tests.yml](.github/workflows/tests.yml) spouští
+testy při každém pushi, pull requestu nebo ručním spuštění. Matice ověřuje
+Python 3.11 a 3.14 na Linuxu, Windows i macOS.
+
 ## Struktura projektu
 
 - `config.yaml` – kapacita, parametry algoritmů a experimentu
@@ -74,6 +80,7 @@ python -m unittest discover -s tests -v
 - `tests/test_main.py` – kontrola účelové funkce a známého optima
 - `DOKUMENTACE.md` – finální technická a uživatelská dokumentace
 - `MEMORY.md` – stručná paměť rozhodnutí a aktuálního stavu
+- `.github/workflows/tests.yml` – multiplatformní CI testy
 
 Konfigurace i cesta k CSV se vyhodnocují vůči umístění `main.py`, takže
 program lze spustit i z jiného pracovního adresáře.
